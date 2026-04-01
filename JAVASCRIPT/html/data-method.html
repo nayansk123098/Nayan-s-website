@@ -1,0 +1,48 @@
+<table border="1">
+    <tr><td>date</td><td id="date"></td></tr>
+    <tr><td>month</td><td id="Month"></td></tr>
+    <tr><td>year</td><td id="year"></td></tr>
+    <tr><td>complete year</td><td id="cyear"></td></tr>
+    <tr><td>hour</td><td id="hour"></td></tr>
+    <tr><td>mins</td><td id="mins"></td></tr>
+    <tr><td>sec</td><td id="sec"></td></tr>
+    <tr><td>full timer</td><td id="Ftime"></td></tr>
+</table>
+
+<script>
+    document.write(Date())
+    d=new Date();
+    document.getElementById("date").innerHTML=d.getDate();
+    mm=["jan","feb","mar","apr","may","jun","jul"];
+    document.getElementById("Month").innerHTML=mm[d.getMonth()];
+    document.getElementById("year").innerHTML=d.getFullYear();
+    document.getElementById("cyear").innerHTML=d.getDate()+"-"+mm[d.getMonth()]+"-"+d.getFullYear();
+    document.getElementById("hour").innerHTML=d.getHours();
+    document.getElementById("mins").innerHTML=d.getMinutes();
+    document.getElementById("sec").innerHTML=d.getSeconds();
+    document.getElementById("Ftime").innerHTML=d.getHours()+":"+d.getMinutes()+":"+d.getSeconds();
+</script>
+
+<button onclick="tt()">setInterval</button>
+<script>
+    function tt()
+    {
+        a=setInterval( function(){ alert('im popup after 5 sec');},5000)
+    }
+</script>
+
+<button onclick="tt2()">clearInterval</button>
+<script>
+    function tt2()
+    {
+        clearInterval(a);
+    }
+</script>
+
+<button onclick="tt1()">setTimeout</button>
+<script>
+    function tt1()
+    {
+        setTimeout(function(){ alert('im popup after 3 sec');},3000)
+    }
+</script>

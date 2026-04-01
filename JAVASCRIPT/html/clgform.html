@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>University Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #667eea, #764ba2);
+        }
+
+        .container {
+            width: 550px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h2 { text-align: center; }
+        h3 { color: #764ba2; }
+
+        label { font-weight: bold; }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            width: 100%;
+            background: #764ba2;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #5a3c91;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let gender = document.querySelector('input[name="gender"]:checked');
+
+            let nameRegex = /^[A-Za-z ]{3,30}$/;
+            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let phoneRegex = /^[0-9]{10}$/;
+
+            if (!nameRegex.test(name)) {
+                alert("Invalid Name");
+                return false;
+            }
+
+            if (!emailRegex.test(email)) {
+                alert("Invalid Email");
+                return false;
+            }
+
+            if (!phoneRegex.test(phone)) {
+                alert("Invalid Phone");
+                return false;
+            }
+
+            if (!gender) {
+                alert("Select Gender");
+                return false;
+            }
+
+            let marks = document.querySelectorAll(".marks");
+            for (let i = 0; i < marks.length; i++) {
+                let val = marks[i].value;
+                if (val === "" || val < 0 || val > 100) {
+                    alert("Marks must be 0–100");
+                    return false;
+                }
+            }
+
+            alert("Registration Successful!");
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>University Registration</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <!-- Student -->
+        <h3>Student Details</h3>
+
+        <label>Name</label>
+        <input type="text" id="name">
+
+        <label>Email</label>
+        <input type="text" id="email">
+
+        <label>Phone</label>
+        <input type="text" id="phone" maxlength="10">
+
+        <label>Gender</label><br>
+        <input type="radio" name="gender"> Male
+        <input type="radio" name="gender"> Female
+        <input type="radio" name="gender"> Other
+        </br>
+
+        <!-- PUC -->
+        <h3>PUC Details</h3>
+
+        <label>Stream</label>
+        <select>
+            <option>Science</option>
+            <option>Commerce</option>
+            <option>Arts</option>
+        </select>
+
+        <label>PUC Marks</label>
+        <input type="number" class="marks">
+
+        <!-- UG -->
+        <h3>UG Programs</h3>
+
+        <label>Select UG Course</label>
+        <select>
+
+            <!-- EXISTING -->
+            <optgroup label="Engineering (B.E / B.Tech)">
+                <option>Computer Science Engineering</option>
+                <option>Information Science Engineering</option>
+                <option>Mechanical Engineering</option>
+                <option>Civil Engineering</option>
+                <option>Electrical Engineering</option>
+                <option>Electronics & Communication</option>
+                <option>Artificial Intelligence & ML</option>
+                <option>Data Science</option>
+            </optgroup>
+
+            <optgroup label="Pharmacy">
+                <option>B.Pharm</option>
+                <option>Pharm.D</option>
+                <option>Pharmaceutical Chemistry</option>
+            </optgroup>
+
+            <optgroup label="Business (BBA)">
+                <option>BBA General</option>
+                <option>BBA Finance</option>
+                <option>BBA Marketing</option>
+                <option>BBA HR</option>
+                <option>BBA International Business</option>
+                <option>BBA Entrepreneurship</option>
+            </optgroup>
+
+            <!-- ✅ ADDED UG -->
+            <optgroup label="BCA">
+                <option>BCA General</option>
+                <option>BCA Data Science</option>
+                <option>BCA Artificial Intelligence</option>
+                <option>BCA Cyber Security</option>
+            </optgroup>
+
+            <optgroup label="BSc">
+                <option>BSc Physics</option>
+                <option>BSc Chemistry</option>
+                <option>BSc Mathematics</option>
+                <option>BSc Computer Science</option>
+                <option>BSc Biotechnology</option>
+            </optgroup>
+
+            <optgroup label="B.Com">
+                <option>B.Com General</option>
+                <option>B.Com Accounting & Finance</option>
+                <option>B.Com Banking & Insurance</option>
+                <option>B.Com Taxation</option>
+            </optgroup>
+
+            <optgroup label="BA">
+                <option>BA English</option>
+                <option>BA History</option>
+                <option>BA Political Science</option>
+                <option>BA Sociology</option>
+                <option>BA Economics</option>
+            </optgroup>
+
+        </select>
+
+        <label>UG Semester Marks</label>
+        <input type="number" class="marks" placeholder="Sem 1">
+        <input type="number" class="marks" placeholder="Sem 2">
+        <input type="number" class="marks" placeholder="Sem 3">
+        <input type="number" class="marks" placeholder="Sem 4">
+        <input type="number" class="marks" placeholder="Sem 5">
+        <input type="number" class="marks" placeholder="Sem 6">
+        <input type="number" class="marks" placeholder="Sem 7">
+        <input type="number" class="marks" placeholder="Sem 8">
+
+        <!-- PG -->
+        <h3>PG Programs</h3>
+
+        <label>Select PG Course</label>
+        <select>
+
+            <!-- EXISTING -->
+            <optgroup label="MBA (Management)">
+                <option>MBA Finance</option>
+                <option>MBA Marketing</option>
+                <option>MBA HR</option>
+                <option>MBA Operations</option>
+                <option>MBA Business Analytics</option>
+                <option>MBA International Business</option>
+            </optgroup>
+
+            <optgroup label="M.Tech (Engineering)">
+                <option>M.Tech Computer Science</option>
+                <option>M.Tech Structural Engineering</option>
+                <option>M.Tech VLSI Design</option>
+                <option>M.Tech Power Systems</option>
+                <option>M.Tech Machine Design</option>
+                <option>M.Tech Data Science</option>
+                <option>M.Tech Artificial Intelligence</option>
+            </optgroup>
+
+            <!-- ✅ ADDED PG -->
+            <optgroup label="MCA">
+                <option>MCA General</option>
+                <option>MCA Data Science</option>
+                <option>MCA Artificial Intelligence</option>
+            </optgroup>
+
+            <optgroup label="MSc">
+                <option>MSc Physics</option>
+                <option>MSc Chemistry</option>
+                <option>MSc Mathematics</option>
+                <option>MSc Computer Science</option>
+                <option>MSc Biotechnology</option>
+            </optgroup>
+
+            <optgroup label="M.Com">
+                <option>M.Com General</option>
+                <option>M.Com Finance</option>
+                <option>M.Com Accounting</option>
+            </optgroup>
+
+            <optgroup label="MA">
+                <option>MA English</option>
+                <option>MA History</option>
+                <option>MA Political Science</option>
+                <option>MA Sociology</option>
+                <option>MA Economics</option>
+            </optgroup>
+
+        </select>
+
+        <button class="btn">Register</button>
+
+    </form>
+</div>
+
+</body>
+</html>

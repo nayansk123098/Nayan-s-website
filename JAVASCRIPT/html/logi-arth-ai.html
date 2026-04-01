@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Operators Example</title>
+</head>
+<body>
+
+<h3>Static Calculation</h3>
+<script>
+a = 20;
+b = 30;
+tot = a + b;
+document.write("20 + 30 = " + tot + "<br><br>");
+</script>
+
+<h3>Dynamic Operator Example</h3>
+
+<label>Number 1</label><br>
+<input type="text" id="num1"><br><br>
+
+<label>Number 2</label><br>
+<input type="text" id="num2"><br><br>
+
+<label>Select Operator</label><br>
+<select id="op">
+<option value="+">Addition (+)</option>
+<option value="-">Subtraction (-)</option>
+<option value="*">Multiplication (*)</option>
+<option value="/">Division (/)</option>
+<option value="%">Modulus (%)</option>
+<option value="**">Exponent (**)</option>
+<option value="&&">Logical AND (&&)</option>
+<option value="||">Logical OR (||)</option>
+<option value="!">Logical NOT (!)</option>
+</select>
+<br><br>
+
+<input type="button" value="Calculate" onclick="calc()">
+
+<script>
+function calc()
+{
+    num1 = Number(document.getElementById("num1").value);
+    num2 = Number(document.getElementById("num2").value);
+    op = document.getElementById("op").value;
+
+    if(op=="+") result = num1 + num2;
+    else if(op=="-") result = num1 - num2;
+    else if(op=="*") result = num1 * num2;
+    else if(op=="/") result = num1 / num2;
+    else if(op=="%") result = num1 % num2;
+    else if(op=="**") result = num1 ** num2;
+    else if(op=="&&") result = num1 && num2;
+    else if(op=="||") result = num1 || num2;
+    else if(op=="!") result = !num1;
+
+    alert("Result: " + result);
+}
+</script>
+
+</body>
+</html>

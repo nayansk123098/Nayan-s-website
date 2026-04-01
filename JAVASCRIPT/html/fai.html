@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Combined Registration Form</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2, h3 {
+    text-align: center;
+}
+
+.section {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+label {
+    width: 150px;
+    font-weight: 600;
+}
+
+input, select {
+    flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+input:focus, select:focus {
+    border-color: #764ba2;
+    outline: none;
+    box-shadow: 0 0 5px #764ba2;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(to right, #764ba2, #667eea);
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
+
+</style>
+
+<script>
+let current = 0;
+
+function showSection(index) {
+    const sections = document.querySelectorAll(".section");
+    sections.forEach((sec, i) => {
+        sec.classList.remove("active");
+        if (i === index) sec.classList.add("active");
+    });
+    current = index;
+}
+
+function next() {
+    const sections = document.querySelectorAll(".section");
+    if (current < sections.length - 1) {
+        showSection(current + 1);
+    }
+}
+
+function prev() {
+    if (current > 0) {
+        showSection(current - 1);
+    }
+}
+
+function validateForm() {
+
+    let valid = true;
+    document.querySelectorAll(".error").forEach(e => e.innerText = "");
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let gender = document.querySelector('input[name="gender"]:checked');
+    let pucMarks = document.getElementById("pucMarks").value;
+
+    let nameRegex = /^[A-Za-z ]{3,30}$/;
+    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let phoneRegex = /^[0-9]{10}$/;
+
+    if (!nameRegex.test(name)) {
+        document.getElementById("nameError").innerText = "Invalid name";
+        valid = false;
+    }
+
+    if (!emailRegex.test(email)) {
+        document.getElementById("emailError").innerText = "Invalid email";
+        valid = false;
+    }
+
+    if (!phoneRegex.test(phone)) {
+        document.getElementById("phoneError").innerText = "Invalid phone";
+        valid = false;
+    }
+
+    if (!gender) {
+        document.getElementById("genderError").innerText = "Select gender";
+        valid = false;
+    }
+
+    if (pucMarks === "" || pucMarks < 0 || pucMarks > 100) {
+        document.getElementById("pucError").innerText = "0–100 only";
+        valid = false;
+    }
+
+    let marks = document.querySelectorAll(".marks");
+    marks.forEach((m) => {
+        if (m.value === "" || m.value < 0 || m.value > 100) {
+            m.nextElementSibling.innerText = "0–100 only";
+            valid = false;
+        }
+    });
+
+    if (valid) {
+        alert("Registration Successful!");
+    }
+
+    return valid;
+}
+
+window.onload = () => showSection(0);
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>University Admission Form</h2>
+
+<form onsubmit="return validateForm()">
+
+<!-- SECTION 1 -->
+<div class="section active">
+<h3>Student Details</h3>
+
+<div class="row">
+<label>Name</label>
+<input type="text" id="name">
+</div>
+<div class="error" id="nameError"></div>
+
+<div class="row">
+<label>Email</label>
+<input type="text" id="email">
+</div>
+<div class="error" id="emailError"></div>
+
+<div class="row">
+<label>Phone</label>
+<input type="text" id="phone">
+</div>
+<div class="error" id="phoneError"></div>
+
+<div class="row">
+<label>Gender</label>
+<div class="radio-group">
+<input type="radio" name="gender"> Male
+<input type="radio" name="gender"> Female
+</div>
+</div>
+<div class="error" id="genderError"></div>
+
+<div class="buttons">
+<span></span>
+<button type="button" onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section">
+<h3>Contact Details</h3>
+
+<div class="row">
+<label>Address</label>
+<input type="text">
+</div>
+
+<div class="row">
+<label>State</label>
+<input type="text">
+</div>
+
+<div class="row">
+<label>Pin Code</label>
+<input type="text">
+</div>
+
+<div class="buttons">
+<button type="button" onclick="prev()">Back</button>
+<button type="button" onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section">
+<h3>PUC Details</h3>
+
+<div class="row">
+<label>Stream</label>
+<select>
+<option>Science</option>
+<option>Commerce</option>
+<option>Arts</option>
+</select>
+</div>
+
+<div class="row">
+<label>PUC Marks</label>
+<input type="number" id="pucMarks">
+</div>
+<div class="error" id="pucError"></div>
+
+<h3>UG Semester Marks</h3>
+
+<input type="number" class="marks" placeholder="Sem 1"><div class="error"></div>
+<input type="number" class="marks" placeholder="Sem 2"><div class="error"></div>
+<input type="number" class="marks" placeholder="Sem 3"><div class="error"></div>
+<input type="number" class="marks" placeholder="Sem 4"><div class="error"></div>
+
+<div class="buttons">
+<button type="button" onclick="prev()">Back</button>
+<button type="button" onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section">
+<h3>Program Selection</h3>
+
+<div class="row">
+<label>UG Course</label>
+<select>
+<option>B.Tech</option>
+<option>BCA</option>
+<option>BBA</option>
+</select>
+</div>
+
+<div class="row">
+<label>PG Course</label>
+<select>
+<option>MBA</option>
+<option>MCA</option>
+<option>M.Tech</option>
+</select>
+</div>
+
+<div class="buttons">
+<button type="button" onclick="prev()">Back</button>
+<button type="submit">Submit</button>
+</div>
+
+</div>
+
+</form>
+</div>
+
+</body>
+</html>

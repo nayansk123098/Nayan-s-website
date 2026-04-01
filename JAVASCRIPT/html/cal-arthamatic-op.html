@@ -1,0 +1,41 @@
+<p>Static Calculation</p>
+<script>
+    a = 20;
+    b = 30;
+    tot = a + b;
+    document.write("Addition of 20 + 30 = " + tot + "<br>");
+</script>
+
+<p>Dynamic Value Example</p>
+
+<label>Number 1</label><br>
+<input type="text" id="num1"><br>
+
+<label>Number 2</label><br>
+<input type="text" id="num2"><br><br>
+
+<input type="button" value="Calculate" onclick="calc()">
+
+<script>
+function calc()
+{
+    num1 = Number(document.getElementById("num1").value);
+    num2 = Number(document.getElementById("num2").value);
+
+    add = num1 + num2;
+    sub = num1 - num2;
+    mul = num1 * num2;
+    div = num1 / num2;
+    mod = num1 % num2;
+    exp = num1 ** num2;
+
+    alert(
+        "Addition: " + add +
+        "\nSubtraction: " + sub +
+        "\nMultiplication: " + mul +
+        "\nDivision: " + div +
+        "\nModulus: " + mod +
+        "\nExponent: " + exp
+    );
+}
+</script>

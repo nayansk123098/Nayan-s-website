@@ -1,0 +1,11 @@
+<p> identify ascii value of input</p>
+<input type="text" onkeypress="return check()">
+<script>
+    function check()
+    {
+        ip=event.which;
+        range=(ip>=48 && ip<=57);
+        alert(range);
+        return range;
+    }
+</script>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        input {
+            padding: 8px;
+            margin: 5px 0;
+            width: 250px;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Basic Form</h2>
+
+<form onsubmit="return validateForm()">
+    <label>Name:</label><br>
+    <input type="text" id="name"><br>
+    <span id="nameError" class="error"></span><br>
+
+    <input type="submit" value="Submit">
+</form>
+
+<script>
+function validateForm() {
+    let name = document.getElementById("name").value;
+    let namePattern = /^[A-Za-z ]+$/; // Only letters & spaces
+
+    if (name === "") {
+        document.getElementById("nameError").innerText = "Name is required";
+        return false;
+    } 
+    else if (!namePattern.test(name)) {
+        document.getElementById("nameError").innerText = "Only letters allowed";
+        return false;
+    } 
+    else {
+        document.getElementById("nameError").innerText = "";
+        alert("Form submitted successfully!");
+        return true;
+    }
+}
+</script>
+
+</body>
+</html>

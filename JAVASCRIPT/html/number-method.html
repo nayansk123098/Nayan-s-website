@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>string method</title>
+</head>
+<body>
+    <label>enter a Number</label><br>
+    <input type="text" id="str"><br>
+    <input type="button" value="check" onclick="strfun()"><br>
+    <script>
+        function strfun()
+        {
+            var str=document.getElementById("str").value;
+            n=Number(str);
+            document.getElementById("toFixed2").innerHTML=n.toFixed(2);
+            document.getElementById("toFixed4").innerHTML=n.toFixed(4);
+            document.getElementById("exponential").innerHTML=n.toExponential();
+            document.getElementById("sqrt").innerHTML=Math.sqrt(n);
+        }
+    </script>
+    <table border="1">
+        <tr><td>toFixed(2)</td><td id="toFixed2"></td></tr>
+        <tr><td>toFixed(4)</td><td id="toFixed4"></td></tr>
+        <tr><td>Exponential</td><td id="exponential"></td></tr>
+        <tr><td>sqrt</td><td id="sqrt"></td></tr>
+    </table>
+</body>
+</html>

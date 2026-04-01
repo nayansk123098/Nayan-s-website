@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Moving Car Animation</title>
+<style>
+body
+{
+    text-align:center;
+    font-family:Arial;
+}
+/* Road */
+#road
+{
+    width:800px;
+    height:200px;
+    background:#444;
+    border:3px solid black;
+    margin:auto;
+    position:relative;
+    overflow:hidden;
+}
+/* Road line */
+#road:before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:8px;        /* thicker line */
+    background:white;
+    top:50%;
+    left:0;
+    transform:translateY(-50%);
+}
+/* Car */
+#car{
+    width:120px;
+    position:absolute;
+    left:0;
+    bottom:20px;
+}
+button
+{
+    padding:10px 20px;
+    margin:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+<h2> Car Moving Control</h2>
+<div id="road">
+    <img id="car" src="https://cdn-icons-png.flaticon.com/512/744/744465.png">
+</div>
+<br>
+<button onclick="startCar()">Start</button>
+<button onclick="stopCar()">Stop</button>
+<button onclick="restartCar()">Restart</button>
+<script>
+var car = document.getElementById("car");
+var position = 800;   // start from right side
+var move = null;
+car.style.left = position + "px";
+function moveCar()
+{
+
+    position -= 5;   // move towards left
+    car.style.left = position + "px";
+
+    if(position < -120)
+    {
+        position = 800;  // reset to right side
+    }
+
+}
+function startCar()
+{
+
+    if(move == null)
+    {
+        move = setInterval(moveCar,40);
+    }
+
+}
+function stopCar()
+{
+
+    clearInterval(move);
+    move = null;
+
+}
+function restartCar()
+{
+
+    clearInterval(move);
+    position = 800;
+    move = setInterval(moveCar,40);
+
+}
+</script>
+</body>
+</html>

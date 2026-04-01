@@ -1,0 +1,14 @@
+<p>inline js</p>
+<button onclick="alert('im inline js')">click me</button>
+
+<p>internal js</p>
+<button onclick="check()">click me</button>
+<script>
+    function check()
+    {
+        confirm("im internal js")
+    }
+</script>
+<p>external js</p>
+<button onclick="external()">click me</button>
+<script src="script.js"></script>

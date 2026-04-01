@@ -1,0 +1,33 @@
+<label>name</label><br>
+<input type="text" name="name" id="name"><br>
+<label>email</label><br>
+<input type="text" name="email" id="email"><br>
+<label>contactno</label><br>
+<input type="text" name="contactno" maxlength="10" id="contactno"><br>
+<input type="button" value="submit" onclick="validate()">
+<script>
+    function validate(){
+        name=document.getElementById("name").value;
+        email=document.getElementById("email").value;
+        contactno=document.getElementById("contactno").value;
+        if(name=="")
+    {
+        alert("please fill name");
+         document.getElementById("name").focus();
+    }
+    else if(email==""){
+        alert("please fill email");
+         document.getElementById("email").focus();
+    }
+      else if(contactno==""){
+        alert("please fill email");
+         document.getElementById("contactno").focus();
+    }
+       else
+         {
+         document.write(name);
+         document.write(email);
+         document.write(contactno);
+         }
+    }
+</script>

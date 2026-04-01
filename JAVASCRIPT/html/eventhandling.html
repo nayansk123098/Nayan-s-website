@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Handling Demo</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f0f0f0;
+        }
+
+        #box {
+            width: 200px;
+            height: 200px;
+            background-color: lightblue;
+            margin: 50px auto;
+            line-height: 200px;
+            border: 2px solid black;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #message {
+            width: 200px;
+            height: 200px;
+            border: 2px solid red;
+            margin: 20px auto;
+            padding: 10px;
+            background: #fff;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h2>Event Handling Example</h2>
+
+<div id="box"
+     onmouseenter="enterFunc1(); enterFunc2(); enterFunc3();"
+     onmouseleave="leaveFunc1(); leaveFunc2(); leaveFunc3();"
+     onmousedown="clickFunc1(); clickFunc2(); clickFunc3();">
+     Hover / Click Me
+</div>
+
+<div id="message">Validation Box</div>
+
+<script>
+    // -------- Mouse Enter Functions --------
+    function enterFunc1() {
+        document.getElementById("box").style.backgroundColor = "lightgreen";
+    }
+
+    function enterFunc2() {
+        document.getElementById("message").innerHTML = "Mouse Entered!";
+    }
+
+    function enterFunc3() {
+        alert("Mouse entered the box");
+    }
+
+    // -------- Mouse Leave Functions --------
+    function leaveFunc1() {
+        document.getElementById("box").style.backgroundColor = "lightblue";
+    }
+
+    function leaveFunc2() {
+        document.getElementById("message").innerHTML = "Mouse Left!";
+    }
+
+    function leaveFunc3() {
+        alert("Mouse left the box");
+    }
+
+    // -------- Mouse Click Functions --------
+    function clickFunc1() {
+        document.getElementById("box").style.border = "3px solid red";
+    }
+
+    function clickFunc2() {
+        document.getElementById("message").innerHTML = "Box Clicked!";
+    }
+
+    function clickFunc3() {
+        validateBox();
+    }
+
+    // -------- Validation Function --------
+    function validateBox() {
+        let msg = document.getElementById("message");
+
+        if (msg.innerHTML === "") {
+            alert("Validation Failed: Box is empty!");
+        } else {
+            alert("Validation Success!");
+        }
+    }
+</script>
+
+</body>
+</html> 

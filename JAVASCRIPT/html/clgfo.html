@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SUK Admission Form</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  background: linear-gradient(-45deg, #6366f1, #8b5cf6, #06b6d4, #9333ea);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.glass {
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+  animation: float 8s infinite alternate;
+}
+
+.circle1 { width:200px; height:200px; background:#fff; top:10%; left:10%; }
+.circle2 { width:250px; height:250px; background:#c084fc; bottom:10%; right:10%; animation-delay:2s; }
+
+@keyframes float {
+  from { transform: translateY(0px); }
+  to { transform: translateY(40px); }
+}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center relative overflow-hidden">
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+
+<div class="glass p-8 rounded-2xl shadow-2xl w-full max-w-2xl text-white">
+
+<h2 class="text-3xl font-bold text-center mb-6">
+SUK Admission Form
+</h2>
+
+<form class="space-y-4">
+
+<input type="text" placeholder="Full Name" class="w-full p-3 rounded-lg bg-white/20 placeholder-white focus:outline-none">
+<input type="email" placeholder="Email" class="w-full p-3 rounded-lg bg-white/20 placeholder-white">
+<input type="tel" placeholder="Phone" class="w-full p-3 rounded-lg bg-white/20 placeholder-white">
+
+<div class="flex gap-6">
+<label><input type="radio" name="gender" value="male"> Male</label>
+<label><input type="radio" name="gender" value="female"> Female</label>
+</div>
+
+<div id="collegeContainer" class="hidden">
+<select id="college" class="w-full p-3 rounded-lg bg-white/20"></select>
+</div>
+
+<select id="qualification" class="w-full p-3 rounded-lg bg-white/20">
+<option value="">Select Qualification</option>
+<option value="puc">PUC</option>
+<option value="degree">Degree</option>
+<option value="pg">PG</option>
+</select>
+
+<div id="streamContainer" class="hidden">
+<select id="stream" class="w-full p-3 rounded-lg bg-white/20">
+<option value="">Select Stream</option>
+<option value="science">Science</option>
+<option value="commerce">Commerce</option>
+<option value="arts">Arts</option>
+</select>
+</div>
+
+<div id="courseContainer" class="hidden">
+<select id="course" class="w-full p-3 rounded-lg bg-white/20"></select>
+</div>
+
+<div id="phdContainer" class="hidden">
+<select class="w-full p-3 rounded-lg bg-white/20">
+<option>Select PhD Program</option>
+<option>PhD in Engineering</option>
+<option>PhD in Computer Science</option>
+<option>PhD in Management</option>
+</select>
+</div>
+
+<button class="w-full bg-white text-indigo-700 p-3 rounded-lg font-bold hover:scale-105 transition">
+Submit 🚀
+</button>
+
+</form>
+</div>
+
+<script>
+const gender = document.querySelectorAll('input[name="gender"]');
+const college = document.getElementById('college');
+const collegeContainer = document.getElementById('collegeContainer');
+
+const qualification = document.getElementById('qualification');
+const stream = document.getElementById('stream');
+const course = document.getElementById('course');
+
+const streamContainer = document.getElementById('streamContainer');
+const courseContainer = document.getElementById('courseContainer');
+const phdContainer = document.getElementById('phdContainer');
+
+const scienceCourses = ["CSE","AI & Data Science","Mechanical","Civil","BCA","BSc","BBA","BA"];
+const commerceCourses = ["BBA","BCA","BA","BCom"];
+const artsCourses = ["BA","BCA"];
+const pgCourses = ["MBA","MCA","M.Tech","M.Com","M.Sc","M.A"];
+
+gender.forEach(g=>{
+g.addEventListener('change',()=>{
+collegeContainer.classList.remove('hidden');
+college.innerHTML='<option>Select College</option>';
+
+if(g.value==="male" && g.checked){
+addCollege("Coed-SUK");
+}
+if(g.value==="female" && g.checked){
+addCollege("Coed-SUK");
+addCollege("Gotutai College");
+}
+});
+});
+
+function addCollege(name){
+let opt=document.createElement("option");
+opt.textContent=name;
+college.appendChild(opt);
+}
+
+qualification.addEventListener('change',()=>{
+streamContainer.classList.add('hidden');
+courseContainer.classList.add('hidden');
+phdContainer.classList.add('hidden');
+
+if(qualification.value==="puc"){
+streamContainer.classList.remove('hidden');
+}
+if(qualification.value==="degree"||qualification.value==="pg"){
+loadCourses(pgCourses);
+}
+});
+
+stream.addEventListener('change',()=>{
+if(stream.value==="science") loadCourses(scienceCourses);
+if(stream.value==="commerce") loadCourses(commerceCourses);
+if(stream.value==="arts") loadCourses(artsCourses);
+});
+
+course.addEventListener('change',()=>{
+if(["MBA","MCA","M.Tech"].includes(course.value)){
+phdContainer.classList.remove('hidden');
+}else{
+phdContainer.classList.add('hidden');
+}
+});
+
+function loadCourses(list){
+courseContainer.classList.remove('hidden');
+course.innerHTML='<option>Select Course</option>';
+
+list.forEach(c=>{
+let opt=document.createElement("option");
+opt.textContent=c;
+course.appendChild(opt);
+});
+}
+</script>
+
+</body>
+</html>

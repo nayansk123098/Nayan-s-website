@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Moving Car Example</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial;
+}
+
+#road{
+    width:800px;
+    height:150px;
+    border:2px solid black;
+    margin:auto;
+    position:relative;
+    overflow:hidden;
+}
+
+#car{
+    width:100px;
+    position:absolute;
+    left:0;
+    top:40px;
+}
+button{
+    padding:10px 20px;
+    margin:10px;
+    font-size:16px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Car Moving Control</h2>
+
+<div id="road">
+    <img id="car" src="https://cdn-icons-png.flaticon.com/512/743/743922.png">
+</div>
+
+<br>
+
+<button onclick="startCar()">Start</button>
+<button onclick="stopCar()">Stop</button>
+<button onclick="restartCar()">Restart</button>
+
+<script>
+
+var car = document.getElementById("car");
+var position = 0;
+var move;
+
+function moveCar(){
+    position += 5;
+    car.style.left = position + "px";
+
+    if(position > 700){
+        position = 0;
+    }
+}
+
+function startCar(){
+    move = setInterval(moveCar,50);
+}
+
+function stopCar(){
+    clearInterval(move);
+}
+
+function restartCar(){
+    clearInterval(move);
+    position = 0;
+    move = setInterval(moveCar,50);
+}
+
+</script>
+
+</body>
+</html>

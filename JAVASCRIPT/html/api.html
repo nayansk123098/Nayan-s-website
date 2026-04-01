@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Geo Locator</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #0056b3; }
+        #output { margin-top: 20px; line-height: 1.6; }
+        .error { color: #dc3545; }
+        .success { color: #28a745; font-weight: bold; }
+        a { color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Where am I?</h2>
+        <p>Click the button to find your current coordinates.</p>
+        <button onclick="getLocation()">Find My Location</button>
+        
+        <div id="output"></div>
+    </div>
+
+    <script>
+        const output = document.getElementById('output');
+
+        function getLocation() {
+            output.innerHTML = "Locating...";
+
+            // Check if Geolocation is supported by the browser
+            if (!navigator.geolocation) {
+                output.innerHTML = "<p class='error'>Geolocation is not supported by your browser.</p>";
+                return;
+            }
+
+            // Request position
+            navigator.geolocation.getCurrentPosition(showPosition, showError);
+        }
+
+        function showPosition(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            const accuracy = position.coords.accuracy;
+
+            output.innerHTML = `
+                <p class="success">Location Found!</p>
+                <p><strong>Latitude:</strong> ${lat.toFixed(6)}<br>
+                <strong>Longitude:</strong> ${lon.toFixed(6)}</p>
+                <p><small>Accuracy: within ${Math.round(accuracy)} meters</small></p>
+                <a href="https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=15/${lat}/${lon}" target="_blank">
+                    View on OpenStreetMap ↗️
+                </a>
+            `;
+        }
+
+        function showError(error) {
+            switch(error.code) {
+                case error.PERMISSION_DENIED:
+                    output.innerHTML = "<p class='error'>User denied the request for Geolocation.</p>";
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    output.innerHTML = "<p class='error'>Location information is unavailable.</p>";
+                    break;
+                case error.TIMEOUT:
+                    output.innerHTML = "<p class='error'>The request to get user location timed out.</p>";
+                    break;
+                default:
+                    output.innerHTML = "<p class='error'>An unknown error occurred.</p>";
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>string method</title>
+</head>
+<body>
+    <label>enter a string</label><br>
+    <input type="text" id="str"><br>
+    <input type="button" value="check" onclick="strfun()"><br>
+    <script>
+        function strfun()
+        {
+            var str=document.getElementById("str").value;
+            document.getElementById("strval").innerHTML=str.length;
+            document.getElementById("ucase").innerHTML=str.toUpperCase();
+            document.getElementById("lcase").innerHTML=str.toLowerCase();
+            document.getElementById("slice").innerHTML=str.slice(3,6);
+            document.getElementById("substr").innerHTML=str.substr(3,6); 
+        }
+    </script>
+    <table border="1">
+        <tr><td>length</td><td id="strval"></td></tr>
+        <tr><td>uppercase</td><td id="ucase"></td></tr>
+        <tr><td>lowercase</td><td id="lcase"></td></tr>
+        <tr><td>slice</td><td id="slice"></td></tr>
+        <tr><td>substr</td><td id="substr"></td></tr>
+    </table>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Upload Preview</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f2f5;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .box {
+            width: 300px;
+            padding: 20px;
+            background: white;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        #preview {
+            margin-top: 15px;
+            max-width: 100%;
+            max-height: 200px;
+            display: none;
+            border-radius: 8px;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+
+        .success {
+            color: green;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h3>Upload Image</h3>
+    <input type="file" id="fileInput" accept="image/png, image/jpeg">
+    
+    <img id="preview">
+    
+    <div id="message"></div>
+</div>
+
+<script>
+document.getElementById("fileInput").addEventListener("change", function() {
+    const file = this.files[0];
+    const message = document.getElementById("message");
+    const preview = document.getElementById("preview");
+
+    message.innerHTML = "";
+    preview.style.display = "none";
+
+    if (!file) return;
+
+    // ✅ Validate file type
+    const validTypes = ["image/jpeg", "image/png"];
+    if (!validTypes.includes(file.type)) {
+        message.innerHTML = "Only JPG and PNG files are allowed.";
+        message.className = "error";
+        return;
+    }
+
+    // ✅ Validate file size (<= 150 KB)
+    if (file.size > 150 * 1024) {
+        message.innerHTML = "File size must be less than or equal to 150 KB.";
+        message.className = "error";
+        return;
+    }
+
+    // ✅ Validate dimensions
+    const img = new Image();
+    const objectURL = URL.createObjectURL(file);
+
+    img.onload = function() {
+        if (img.width >= 2000 || img.height >= 2000 ) {
+            message.innerHTML = "Image dimensions must be less than 500x500 pixels.";
+            message.className = "error";
+            preview.style.display = "none";
+            return;
+        }
+
+        // ✅ Show preview
+        preview.src = objectURL;
+        preview.style.display = "block";
+
+        message.innerHTML = "Image uploaded successfully!";
+        message.className = "success";
+    };
+
+    img.src = objectURL;
+});
+</script>
+
+</body>
+</html>

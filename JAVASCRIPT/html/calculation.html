@@ -1,0 +1,23 @@
+<p>static calculation</p>
+<script>
+    a=20;
+    b=30;
+    tot=a+b;
+    document.write(tot);
+</script>
+
+<p>Dynamic value example</p>
+<label>number 1</label><br>
+<input type="text" id="num1"><br>
+ <label> number 2</label><br>
+<input type="text" id="num2"><br>
+<input type="button" value="check" onclick="tt1()">
+<script>
+    function tt1()
+    {
+        num1=document.getElementById("num1").value;
+        num2=document.getElementById("num2").value;
+        sum=Number(num1)+Number(num2);
+        alert("total sum:"+sum);
+    }
+</script>
